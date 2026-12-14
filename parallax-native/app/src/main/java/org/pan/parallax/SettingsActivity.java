@@ -30,6 +30,16 @@ public final class SettingsActivity extends Activity {
         choice("Frame-rate limit","fps",new String[]{"15 fps • saver","30 fps • balanced","60 fps • maximum"},1);
         slider("Animation speed","speed",50);
         slider("Parallax depth","depth",50);
+        label("PAN Resonance • audio-reactive geometry",20);
+        choice("Resonance source","resonance",new String[]{"Off","Live output mix (experimental)","Demo pulse (synthetic)"},0);
+        slider("Resonance intensity","resonanceIntensity",50);
+        Button audio=new Button(this); audio.setText("Grant live audio permission"); audio.setMinHeight(dp(48));
+        audio.setOnClickListener(v->{
+            if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED)
+                Toast.makeText(this,"Audio permission already granted. Select Live output mix.",Toast.LENGTH_LONG).show();
+            else requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},71);
+        }); panel.addView(audio);
+        label("Live mode uses Android's output-mix FFT, which requires audio permission. It may be silent on some devices or players. No microphone input, recording or upload. Demo pulse is synthetic. Reduced motion disables resonance.",14);
         Switch motion=new Switch(this); motion.setText("Reduced motion"); motion.setMinHeight(dp(48));
         motion.setChecked(prefs.getBoolean("reduced",false));
         motion.setOnCheckedChangeListener((v,b)->prefs.edit().putBoolean("reduced",b).apply());

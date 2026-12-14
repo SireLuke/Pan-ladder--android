@@ -15,30 +15,38 @@ final class SceneRenderer {
     private void fill(int color,int alpha){
         p.setShader(null);p.setStyle(Paint.Style.FILL);p.setColor(color);p.setAlpha(alpha);
     }
-    void draw(Canvas c,int scene,int palette,double t,float tiltX,float tiltY,float touchX,float touchY,float pulse){
+    void draw(Canvas c,int scene,int palette,double t,float tiltX,float tiltY,float touchX,float touchY,float pulse,float bass,float mid,float treble){
         int[] colors=PALETTES[Math.max(0,Math.min(PALETTES.length-1,palette))];
-        primary=colors[0];secondary=colors[1];gold=colors[2];
+        primary=blend(colors[0],colors[1],mid*.45f);secondary=blend(colors[1],colors[2],treble*.35f);gold=colors[2];
         float w=c.getWidth(),h=c.getHeight(),s=Math.min(w,h);
         c.drawColor(0xff020805);
         float cx=w*.5f,cy=h*.45f;
         fill(primary,255);
         p.setShader(new RadialGradient(cx,cy,s*.85f,new int[]{0xff123829,0xff07150f,0xff020805},null,Shader.TileMode.CLAMP));
         c.drawRect(0,0,w,h,p);p.setShader(null);
+        // Audio changes the actual scene coordinates, not only its background.
+        c.save();c.scale(1+.16f*bass,1+.16f*bass,cx,cy);c.rotate(5*mid,cx,cy);
         if(scene==1) corridor(c,cx,cy,s,t,tiltX,tiltY,true);
         else if(scene==2) lattice(c,cx,cy,s,t,tiltX,tiltY);
         else if(scene==3) spiral(c,cx,cy,s,t,tiltX,tiltY);
         else corridor(c,cx,cy,s,t,tiltX,tiltY,false);
+        c.restore();
         for(int i=0;i<64;i++){
             double a=i*Geometry.GOLDEN_ANGLE+t*.025;
             float r=s*(.15f+(i%17)/17f*.8f);
-            fill(i%5==0?gold:primary,55+i%4*28);
+            fill(i%5==0?gold:primary,55+i%4*28+(int)(treble*50));
             c.drawCircle(cx+(float)Math.cos(a)*r+tiltX*r*.12f,
-                cy+(float)Math.sin(a)*r*1.5f+tiltY*r*.12f,1+s*.0015f,p);
+                cy+(float)Math.sin(a)*r*1.5f+tiltY*r*.12f,1+s*.0015f*(1+treble),p);
         }
         if(pulse>0){
             stroke(gold,2+s*.002f,(int)(pulse*180));
             c.drawCircle(touchX,touchY,(1-pulse)*s*.35f+5,p);
         }
+    }
+    private static int blend(int a,int b,float f){
+        return Color.rgb(Math.round(Color.red(a)+(Color.red(b)-Color.red(a))*f),
+            Math.round(Color.green(a)+(Color.green(b)-Color.green(a))*f),
+            Math.round(Color.blue(a)+(Color.blue(b)-Color.blue(a))*f));
     }
     private void corridor(Canvas c,float cx,float cy,float s,double t,float x,float y,boolean temple){
         float vx=cx+x*s*.16f,vy=cy+y*s*.12f;
