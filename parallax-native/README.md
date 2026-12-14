@@ -33,3 +33,18 @@ Source-only initial milestone. Android build, emulator, physical device, sensor 
 2. Improve the shared scene interface and migrate to GPU materials/geometry after profiling, preserving the exact E8 construction.
 3. Add local theme presets/import/export with validation, then a separate optional HOME-role launcher with orbit/grid/blade layouts, widgets and transitions. Do not override the default launcher without user confirmation.
 4. Commercial distribution and licensing require maintainer review. No monetization is implemented.
+
+## PAN Resonance — audio-reactive alpha
+
+Off by default. Choose Live output mix and grant audio permission in Settings, then preview/apply the wallpaper. Android's Visualizer session 0 provides low-resolution FFT; RECORD_AUDIO and MODIFY_AUDIO_SETTINGS are required ([API reference](https://developer.android.com/reference/android/media/audiofx/Visualizer)). This is not a microphone capture path. FFT data stays in memory, is not recorded or sent, and is discarded when the surface is hidden, reduced motion enabled, or the service destroyed. Unsupported capture falls back to normal ambient geometry. Explicit Demo pulse uses synthetic envelopes independently of music.
+
+Three smoothed bands drive geometric scale, rotation, color mixing, particle brightness/size and animation rate in all four existing scenes. Tempo tracking, harmonic analysis, user-defined routing, Leech/attractor engines, true GPU 3D and HOME-role launcher are future milestones. No audio equalization of playback is applied. Device/Android restrictions may prevent capture even after granting permission. No compatibility with any particular player is claimed.
+
+### RES-001 device acceptance
+- Off / denied permission: normal wallpaper remains usable; no audio sampling.
+- Demo: all four scenes react without audio permission.
+- Live: compare silence and music on speaker, wired/Bluetooth output, and target players; record actual response and any privacy/system restriction. Silence and blocked output may look alike.
+- Toggle reduced motion, change source, hide wallpaper, screen off, restore and revoke permission; check no crash and capture releases on hidden/destroy.
+- Check 15/30/60 fps and battery impact against Off. No performance or compatibility claim until measured.
+
+Pure JVM band tests cover signed FFT bins, DC/Nyquist exclusion, separation, smoothing and bounded demo values. Run existing Gradle commands above. This change is source-only until build and device tests pass.

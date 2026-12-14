@@ -11,6 +11,9 @@ public final class ParallaxWallpaper extends WallpaperService {
     private final class MotionEngine extends Engine implements SensorEventListener, SharedPreferences.OnSharedPreferenceChangeListener {
         private final Handler handler=new Handler(Looper.getMainLooper());
         private final SceneRenderer renderer=new SceneRenderer();
+        private final ResonanceSource resonance=new ResonanceSource();
+        private final ResonanceBands bands=new ResonanceBands();
+        private double demoTime, sampleElapsed;
         private final Runnable tick=this::draw;
         private SharedPreferences prefs;
         private SensorManager sensors;
@@ -34,12 +37,15 @@ public final class ParallaxWallpaper extends WallpaperService {
             handler.removeCallbacks(tick);
             if(listening && sensors!=null)sensors.unregisterListener(this);
             listening=false;last=0;
+            resonance.close();bands.reset();demoTime=sampleElapsed=0;
         }
         private void restart(){
             stop();
             if(!visible||!surfaceReady)return;
             if(!prefs.getBoolean("reduced",false)&&prefs.getInt("depth",50)>0&&tilt!=null)
                 listening=sensors.registerListener(this,tilt,SensorManager.SENSOR_DELAY_GAME);
+            if(!prefs.getBoolean("reduced",false)&&prefs.getInt("resonance",0)==1)
+                resonance.start(ParallaxWallpaper.this);
             handler.post(tick);
         }
         @Override public void onVisibilityChanged(boolean v){visible=v;restart();}
@@ -68,14 +74,22 @@ public final class ParallaxWallpaper extends WallpaperService {
             double dt=last==0?0:Math.min(.1,(now-last)/1000.0);last=now;
             float depth=Math.max(0,Math.min(100,prefs.getInt("depth",50)))/100f;
             x+=(tx-x)*.12f;y+=(ty-y)*.12f;
-            if(!reduced)phase+=dt*Math.max(0,Math.min(100,prefs.getInt("speed",50)))/50.0;
+            int mode=reduced?0:prefs.getInt("resonance",0);
+            float intensity=Math.max(0,Math.min(100,prefs.getInt("resonanceIntensity",50)))/100f;
+            if(mode==1){
+                sampleElapsed+=dt;
+                if(sampleElapsed>=.04){resonance.sample(ParallaxWallpaper.this,bands,sampleElapsed);sampleElapsed=0;}
+            } else if(mode==2){demoTime+=dt;bands.demo(demoTime,dt);}
+            else bands.reset();
+            float bass=bands.bass*intensity,mid=bands.mid*intensity,treble=bands.treble*intensity;
+            if(!reduced)phase+=dt*Math.max(0,Math.min(100,prefs.getInt("speed",50)))/50.0*(1+.8*bass+.4*mid);
             pulse=reduced?0:Math.max(0,pulse-(float)dt);
             SurfaceHolder holder=getSurfaceHolder();Canvas c=null;
             try{
                 if(holder.getSurface().isValid()){
                     c=holder.lockCanvas();
                     if(c!=null) renderer.draw(c,prefs.getInt("scene",0),prefs.getInt("palette",0),
-                        phase,reduced?0:x*depth,reduced?0:y*depth,touchX,touchY,pulse);
+                        phase,reduced?0:x*depth,reduced?0:y*depth,touchX,touchY,pulse,bass,mid,treble);
                 }
             }catch(IllegalArgumentException|IllegalStateException ignored){
                 // Surface can disappear during a launcher transition.
