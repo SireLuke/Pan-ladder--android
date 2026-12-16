@@ -9,3 +9,5 @@ An independent Android live wallpaper prototype with four procedural scenes and 
 ## Geometry lab
 
 [RGGE rotation cycle](geometry/rotation-cycle.html) — experimental 8D rotation diagnostic with 2D projection. See [integration ledger](INTEGRATION_LEDGER.md) for scope, provenance and tests.
+
+The rotation lab uses the [bounded geometry frame v1](geometry/frame-v1.js): original coordinates and projection are separate. Run `node tests/frame_v1_test.cjs` and `node tests/rotation_cycle_test.cjs`.
