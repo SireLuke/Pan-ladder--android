@@ -7,7 +7,8 @@ Grades refer to reusable frontend integration, not mathematical novelty or certi
 | 1 | Canonical Γ cycle closure | blocked | precise canonical source still not identified; not replaced by the diagnostic below |
 | 1a | RGGE four-plane rotation cycle | experimental | source-backed PWA adapter in this proposed branch; browser/device and upstream executed parity pending |
 | 2 | A3/D4/F4 | adapter-needed | candidate; source-specific viability not yet verified |
-| 3 | E8 roots/shells | adapter-needed | native Parallax PR #2 renders roots; portable shell interface still needed |
+| 3 | E8 root graph | wired in proposed PR | exact roots and adjacency via portable frame; upstream Python parity executed; browser/device pending |
+| 3a | E8 higher shells | adapter-needed | standalone root graph covers minimum shell only; higher shells not implemented |
 | 4 | DUAL/ATSSC | adapter-needed | research-board visualizer checkpoint; no portable interface confirmed |
 | 5 | Golden angle/harmonics | adapter-needed | native PR #2 golden-angle points; reusable PWA module not yet verified |
 | 5a | PAN Resonance | integrated (alpha) | native PR #3 merged, device performance not verified here |
@@ -31,3 +32,20 @@ Grade: adapter implemented in proposed branch; RGGE diagnostic remains experimen
 ## 2026-12-16 — PAN MixLab v1
 
 New standalone PWA page with 71 curated module/application families, conservative prototype/experiment/concept labels, explicit review gates, presets, JSON interchange and local selection persistence. Source inspiration: PANoRAMic.os root README, ABOM V8 README, RGGE/ARITH-GEO research, DUAL and QWAVE records, Chronos and Recursive Embankment drafts. Catalog is manually curated, not synchronized with a registry; grades are UI maturity hints, not STRATA verdicts. Pure JS engine executed in tool runtime: {"assertions":84,"modules":71}. UI, browser storage, clipboard and installed offline upgrade not exercised on device. No backend, remote model call, automatic execution or native app changes. No dependencies. Maintainer review pending.
+
+
+## 2026-12-18 — E8 root graph (PAN-VL-002)
+
+Baseline: `8086ed655167af3302e32ba76a8991b286d2c80e` (MixLab #6 merged). The new standalone PWA entry in `geometry/e8-roots.html` uses `pan.geometry.e8-roots/v1` and the existing `pan.geometry.frame/v1`. No change to native Parallax, Resonance, MixLab, the rotation diagnostic, or the frame contract. No new runtime dependencies. The original Γ closure source is still unidentified; this does not resolve that blocker.
+
+Source/provenance: RGGE-001 pinned source and blob as above (the original 240-root constructor was reused, not duplicated). Lucas's maintainer authorization, Val implementation, Cosmo's earlier audit findings retained; this new adapter has not yet undergone independent Cosmo/Diablo review. Exact adjacency uses dot product 4 on doubled roots of squared norm 8. The browser projects via orthonormal cosine/sine rows or any pair of distinct Cartesian axes, not a Coxeter-plane claim. Family filtering returns induced subgraphs, reindexes edges, and retains original coordinates. The visibility switch suppresses rendered edges without changing full graph statistics. Bounded to 240 vertices and 6,720 edges; graph built once, display recomputed on control changes only; no unbounded recursion or background animation. Distinguish 8D coordinates from 2D view.
+
+Executed on Node v24.24.0 and Python 3.12.16:
+- `node tests/e8_roots_test.cjs`: 240 unique roots, 120 antipodal pairs, 6,720 unique nearest-neighbor edges, degree 56; independent distance test on all 28,680 distinct pairs. 342 projection/family/edge combinations, 8 invalid controls rejected; cache mutation isolation. Integer family 112 vertices/1,344 edges; half-integer family 128 vertices/1,792 edges.
+- Fetched pinned upstream Python source; git blob hash verified `73c3e1f89962c6c2e2df02a5fcadb56132687a22`. Its five unit tests passed. `python tests/e8_upstream_parity.py /path/to/rgge.py`: complete ordered 240-root and 6,720-edge lists matched exactly across Python and JS (Python edge criterion uses squared distance).
+- `node tests/e8_ui_test.cjs`: exact classic-script browser load order executed in DOM/Canvas test double; initialization, both filters, edge toggle, distinct axes and invalid input passed.
+- Existing frame (32 cases, zero discrepancy, 5 invalid rejected), rotation (306 cases, 5 invalid rejected), MixLab (84 assertions, 71 modules), and PWA paths (4 tests) passed.
+- Static cache audit: version bumped to v0.3.4-e8-roots; all 17 shell entries present, new page scripts listed and entry/back link checked. No workflow files on baseline.
+- NOT TESTED: real Chromium UI/layout and installed offline cache upgrade. The optional Playwright test was attempted but the environment's Chromium launcher has no executable at /usr/lib/chromium/chromium. Script is included for follow-up; its live assertions did not execute. No physical Android, native build or mobile performance/power claim.
+
+Next: independent review and real browser/offline smoke test; then reusable A3/D4/F4 or bounded RGGE lazy addressing, selecting by source readiness. No certification or merge inferred from this receipt.
