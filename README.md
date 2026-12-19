@@ -20,3 +20,7 @@ Run `node tests/e8_roots_test.cjs`, `node tests/e8_ui_test.cjs`, and `python tes
 ## PAN MixLab
 
 [Open MixLab](mixlab/index.html) — offline research module composer with 71 curated families, search, maturity filters, four presets, local selection persistence, configuration JSON import/export, compatibility review gates and copyable research briefs. Run `node tests/mixlab_test.cjs`. No automatic experiment execution or certification.
+
+## Automated geometry regression
+
+The [geometry workflow](.github/workflows/geometry.yml) runs numerical, DOM-double, pinned upstream parity and Chromium offline smoke tests on PRs and main pushes. Hosted results must be checked separately; this is not Android device certification.
