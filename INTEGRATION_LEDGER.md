@@ -49,3 +49,7 @@ Executed on Node v24.24.0 and Python 3.12.16:
 - NOT TESTED: real Chromium UI/layout and installed offline cache upgrade. The optional Playwright test was attempted but the environment's Chromium launcher has no executable at /usr/lib/chromium/chromium. Script is included for follow-up; its live assertions did not execute. No physical Android, native build or mobile performance/power claim.
 
 Next: independent review and real browser/offline smoke test; then reusable A3/D4/F4 or bounded RGGE lazy addressing, selecting by source readiness. No certification or merge inferred from this receipt.
+
+## 2026-12-19 — runtime assurance gate
+
+Baseline `d8946568311bedd8f7767c68868fd376a2c98e53`: E8 standalone module is present on main; no open PRs or Actions runs returned at inspection. E8 grade: integrated (source wiring); prior numerical/parity receipts retained, real browser pending. Add a focused hosted regression workflow using existing suites and pinned upstream source with its existing blob check. No runtime or Resonance changes. Chromium tooling is CI-only. Hosted execution pending; no device or cache migration claim. Next: A3/D4/F4 after browser gate and independent review; canonical Γ remains blocked.
