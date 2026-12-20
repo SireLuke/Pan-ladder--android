@@ -53,3 +53,7 @@ Next: independent review and real browser/offline smoke test; then reusable A3/D
 ## 2026-12-19 — runtime assurance gate
 
 Baseline `d8946568311bedd8f7767c68868fd376a2c98e53`: E8 standalone module is present on main; no open PRs or Actions runs returned at inspection. E8 grade: integrated (source wiring); prior numerical/parity receipts retained, real browser pending. Add a focused hosted regression workflow using existing suites and pinned upstream source with its existing blob check. No runtime or Resonance changes. Chromium tooling is CI-only. Hosted execution pending; no device or cache migration claim. Next: A3/D4/F4 after browser gate and independent review; canonical Γ remains blocked.
+
+## 2026-12-20 — hosted runner remediation
+
+[Run 50522312236](https://github.com/SireLuke/Pan-ladder--android/actions/runs/50522312236) on PR #8 passed all five JS suites, four PWA path tests and pinned Python/JS parity (240 ordered roots, 6720 ordered edges). Browser setup failed: ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.56.0; browser assertions were skipped. Pin ubuntu-24.04 in the existing isolated PR rather than duplicate the workflow or weaken browser checks. No runtime changes. Re-run outcome pending; physical Android and old-cache migration NOT_TESTED. Next: verify browser gate, then root-system adapters.
