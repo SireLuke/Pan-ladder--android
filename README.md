@@ -20,3 +20,5 @@ Run `node tests/e8_roots_test.cjs`, `node tests/e8_ui_test.cjs`, and `python tes
 ## PAN MixLab
 
 [Open MixLab](mixlab/index.html) — offline research module composer with 71 curated families, search, maturity filters, four presets, local selection persistence, configuration JSON import/export, compatibility review gates and copyable research briefs. Run `node tests/mixlab_test.cjs`. No automatic experiment execution or certification.
+
+[A₃ / D₄ / F₄](geometry/small-roots.html) — exact doubled roots, explicit dot relation, coordinate projections. Run `node tests/small_roots_test.cjs`. Offline shell integration pending PR #9 coordination.

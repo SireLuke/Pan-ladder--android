@@ -49,3 +49,6 @@ Executed on Node v24.24.0 and Python 3.12.16:
 - NOT TESTED: real Chromium UI/layout and installed offline cache upgrade. The optional Playwright test was attempted but the environment's Chromium launcher has no executable at /usr/lib/chromium/chromium. Script is included for follow-up; its live assertions did not execute. No physical Android, native build or mobile performance/power claim.
 
 Next: independent review and real browser/offline smoke test; then reusable A3/D4/F4 or bounded RGGE lazy addressing, selecting by source readiness. No certification or merge inferred from this receipt.
+
+## 2026-12-21 — small root systems
+A3/D4/F4 wired in proposed branch; source pinned e0565c925ad0ac3166b3e81488c02d55b93a0597 (core/geometry/a3.py, d4.py, f4.py). 108 synthetic numerical cases executed against a frame test double; actual frame, browser, device and upstream runtime parity NOT_TESTED. F4 relation explicitly selected; no nearest-neighbor claim. Offline shell deferred to avoid overlapping PR #9; CI gate PR #8 green at 79950ab1 (run 50663456045). Native/Resonance unchanged.
